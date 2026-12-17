@@ -7,11 +7,11 @@ const PROFILE = fs.existsSync(PROFILE_PATH) ? JSON.parse(fs.readFileSync(PROFILE
 const TODAY = new Date().toISOString().slice(0, 10);
 const JD_DIR = path.join(ROOT, 'jds', TODAY);
 
-const DISQUALIFY_LANG = /(jlpt\s*n[12]|native\s*japanese|fluent\s*japanese|fluent\s*in\s*japanese|business([- ]level)?\s*japanese|kanji\s*proficiency|Ã£Æ’â€œÃ£â€šÂ¸Ã£Æ’ÂÃ£â€šÂ¹Ã£Æ’Â¬Ã£Æ’â„¢Ã£Æ’Â«|Ã£Æ’ÂÃ£â€šÂ¤Ã£Æ’â€ Ã£â€šÂ£Ã£Æ’â€“)/i;
+const DISQUALIFY_LANG = /(jlpt\s*n[12]|native\s*japanese|fluent\s*japanese|fluent\s*in\s*japanese|business([- ]level)?\s*japanese|kanji\s*proficiency|ÃƒÂ£Ã†â€™Ã¢â‚¬Å“ÃƒÂ£Ã¢â‚¬Å¡Ã‚Â¸ÃƒÂ£Ã†â€™Ã‚ÂÃƒÂ£Ã¢â‚¬Å¡Ã‚Â¹ÃƒÂ£Ã†â€™Ã‚Â¬ÃƒÂ£Ã†â€™Ã¢â€žÂ¢ÃƒÂ£Ã†â€™Ã‚Â«|ÃƒÂ£Ã†â€™Ã‚ÂÃƒÂ£Ã¢â‚¬Å¡Ã‚Â¤ÃƒÂ£Ã†â€™Ã¢â‚¬Â ÃƒÂ£Ã¢â‚¬Å¡Ã‚Â£ÃƒÂ£Ã†â€™Ã¢â‚¬â€œ)/i;
 const DISQUALIFY_EXP = /([3-9]\+\s*years|10\+\s*years|minimum\s*[3-9]\s*years|at\s*least\s*[3-9]\s*years)/i;
 
 const SIGNALS = [
-  { regex: /(new grad|fresher|entry[- ]level|junior|intern|0-2 years|0Ã¢â‚¬â€œ2 years|graduate|2026|2027)/i, pts: 4, label: 'fresher/new-grad' },
+  { regex: /(new grad|fresher|entry[- ]level|junior|intern|0-2 years|0ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“2 years|graduate|2026|2027)/i, pts: 4, label: 'fresher/new-grad' },
   { regex: /(no japanese required|english[- ]speaking|english only|working proficiency in english)/i, pts: 3, label: 'english-ok' },
   { regex: /(n3|n4|conversational japanese|basic japanese|bilingual)/i, pts: 3, label: 'n3/n4/bilingual' },
   { regex: /(apply from abroad|visa sponsorship|relocation support)/i, pts: 3, label: 'visa-friendly' },
@@ -51,19 +51,19 @@ function main() {
     if (score >= 0) {
       ranked.push({ file, company: job.company, title: job.title, language: job.language || 'EN', url: job.url, score, reasons });
     } else {
-      console.log(`  DROP: ${job.company} Ã¢â‚¬â€ ${job.title} (${reasons.join(', ')})`);
+      console.log(`  DROP: ${job.company} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ${job.title} (${reasons.join(', ')})`);
     }
   }
 
   ranked.sort((a, b) => b.score - a.score);
-  const top = ranked.slice(0, PROFILE.daily_limit || 10);
+  const top = ranked;
 
   const outPath = path.join(JD_DIR, 'shortlist.json');
   fs.writeFileSync(outPath, JSON.stringify(top, null, 2), 'utf8');
 
   console.log(`\n=== TOP ${top.length} SHORTLIST (${TODAY}) ===`);
   top.forEach((j, idx) => {
-    console.log(`${idx + 1}. [Score ${j.score} | ${j.language}] ${j.company} Ã¢â‚¬â€ ${j.title}`);
+    console.log(`${idx + 1}. [Score ${j.score} | ${j.language}] ${j.company} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ${j.title}`);
     console.log(`   Tags: ${j.reasons.join(', ')}`);
     console.log(`   URL:  ${j.url}`);
   });
