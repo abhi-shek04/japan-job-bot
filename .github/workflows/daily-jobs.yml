@@ -1,0 +1,21 @@
+name: Daily Japan Job Alert
+
+on:
+  schedule:
+    - cron: '30 3 * * *'   # 9:00 AM IST every day
+  workflow_dispatch:       # Allows manual "Run workflow" button anytime
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install nodemailer
+      - env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASS: ${{ secrets.GMAIL_APP_PASS }}
+          NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+        run: node scripts/daily_digest_email.js
